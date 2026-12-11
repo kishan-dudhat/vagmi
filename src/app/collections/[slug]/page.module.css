@@ -1,0 +1,24 @@
+.more {
+  display: grid;
+  gap: 1rem;
+  margin-top: clamp(3rem, 7vw, 5rem);
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+
+.moreList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  font-family: var(--font-display-stack);
+  font-size: 1.5rem;
+}
+
+.moreList a {
+  text-decoration-color: var(--color-champagne);
+  text-underline-offset: 0.3em;
+}
+
+.moreList a:hover {
+  color: var(--accent-text);
+}

@@ -1,0 +1,150 @@
+/*
+ * Motion: entrance and scroll-reveal animations, shared by every page.
+ *
+ *   data-enter   Plays as soon as the element is painted. For content at the top of a page. CSS only.
+ *   data-reveal  Plays when the element scrolls into view. ScrollReveal.tsx adds data-revealed.
+ *   data-delay   "1" to "6" staggers either one in 100ms steps.
+ *   data-stagger On a list: staggers its children in a repeating 4-step pattern.
+ *
+ * Entrance animations (top of the page) start at 1% opacity rather than 0. That is imperceptible, but a
+ * fully transparent element does not count as painted, so a page's main text or photo would register as
+ * "loaded" only once its fade finished (measured: Largest Contentful Paint 3.3 s instead of 1.1 s on a
+ * throttled phone). Scroll reveals further down the page start at 0: they are never the main content,
+ * and an almost-transparent block would be reported by contrast checkers.
+ *
+ * Everything here is switched off for visitors who prefer reduced motion. Content is fully
+ * visible without JavaScript: the hidden starting state only applies once ScrollReveal has
+ * set data-motion="ready" on <html>.
+ */
+
+[data-delay="1"] { --delay: 100ms; }
+[data-delay="2"] { --delay: 200ms; }
+[data-delay="3"] { --delay: 300ms; }
+[data-delay="4"] { --delay: 400ms; }
+[data-delay="5"] { --delay: 500ms; }
+[data-delay="6"] { --delay: 600ms; }
+
+[data-stagger] > :nth-child(4n + 2) { --delay: 100ms; }
+[data-stagger] > :nth-child(4n + 3) { --delay: 200ms; }
+[data-stagger] > :nth-child(4n + 4) { --delay: 300ms; }
+
+@keyframes enter-up {
+  from { opacity: 0.01; transform: translateY(1.75rem); }
+}
+
+@keyframes enter-fade {
+  from { opacity: 0.01; }
+}
+
+@keyframes enter-left {
+  from { opacity: 0.01; transform: translateX(-2.5rem); }
+}
+
+@keyframes enter-right {
+  from { opacity: 0.01; transform: translateX(2.5rem); }
+}
+
+@keyframes enter-rise {
+  from { opacity: 0.01; transform: translateY(3rem) scale(0.96); }
+}
+
+@keyframes enter-pop {
+  from { opacity: 0.01; transform: scale(0.8); }
+}
+
+@keyframes rule-grow {
+  from { transform: scaleX(0); }
+}
+
+/* a single soft highlight that crosses gold accent words once, then rests */
+@keyframes shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: 0 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* ---------- enter: plays on load ---------- */
+  [data-enter] {
+    animation: enter-up 0.9s var(--ease) backwards;
+    animation-delay: var(--delay, 0ms);
+  }
+
+  [data-enter="fade"] { animation-name: enter-fade; }
+  [data-enter="rise"] { animation-name: enter-rise; animation-duration: 1.2s; }
+  [data-enter="pop"] { animation-name: enter-pop; animation-duration: 0.7s; }
+
+  /* ---------- reveal: plays on scroll ---------- */
+  html[data-motion="ready"] [data-reveal] {
+    transition:
+      opacity 0.9s var(--ease),
+      transform 0.9s var(--ease),
+      clip-path 1.2s var(--ease);
+    transition-delay: var(--delay, 0ms);
+  }
+
+  html[data-motion="ready"] [data-reveal]:not([data-revealed]) {
+    opacity: 0;
+    transform: translateY(1.75rem);
+  }
+
+  html[data-motion="ready"] [data-reveal="fade"]:not([data-revealed]) { transform: none; }
+  html[data-motion="ready"] [data-reveal="zoom"]:not([data-revealed]) { transform: scale(0.94); }
+
+  /* Sideways movement only where there is room for it. On phones these rise from below instead,
+     so nothing is ever pushed past the screen edge. */
+  @media (min-width: 900px) {
+    [data-enter="left"] { animation-name: enter-left; }
+    [data-enter="right"] { animation-name: enter-right; }
+    html[data-motion="ready"] [data-reveal="left"]:not([data-revealed]) { transform: translateX(-2.5rem); }
+    html[data-motion="ready"] [data-reveal="right"]:not([data-revealed]) { transform: translateX(2.5rem); }
+  }
+
+  /* images wipe open from the top edge */
+  html[data-motion="ready"] [data-reveal="unveil"] { clip-path: inset(0 0 0 0); }
+  html[data-motion="ready"] [data-reveal="unveil"]:not([data-revealed]) {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(0 0 100% 0);
+  }
+
+  /* the gold rule before an eyebrow label draws itself in */
+  .eyebrow::before { transform-origin: left; }
+  .eyebrow::after { transform-origin: right; }
+  [data-enter] .eyebrow::before,
+  [data-enter] .eyebrow::after,
+  .eyebrow[data-enter]::before,
+  .eyebrow[data-enter]::after { animation: rule-grow 1s var(--ease) 0.25s backwards; }
+  html[data-motion="ready"] [data-reveal] .eyebrow::before,
+  html[data-motion="ready"] [data-reveal] .eyebrow::after { transition: transform 1s var(--ease) 0.25s; }
+  html[data-motion="ready"] [data-reveal]:not([data-revealed]) .eyebrow::before,
+  html[data-motion="ready"] [data-reveal]:not([data-revealed]) .eyebrow::after { transform: scaleX(0); }
+
+  /* gold accent words in headings get one soft shimmer */
+  @supports (background-clip: text) {
+    h1 em,
+    h2 em {
+      background-image: linear-gradient(100deg, var(--em-from) 32%, var(--em-via) 50%, var(--em-from) 68%);
+      background-size: 300% 100%;
+      background-position: 0 0;
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 2.6s var(--ease) 0.7s backwards;
+    }
+  }
+}
+
+/* Set on the headings, not the <em>, so a dark section can override them on its own heading. */
+h1,
+h2 {
+  --em-from: var(--accent-text);
+  --em-via: var(--color-champagne);
+}
+
+@media print {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+}

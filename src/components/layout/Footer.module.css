@@ -1,0 +1,116 @@
+.footer {
+  background: var(--color-espresso-deep);
+  color: rgb(var(--ivory-rgb) / 0.82);
+}
+
+.grid {
+  display: grid;
+  gap: 2rem 2rem;
+  padding-block: clamp(2.5rem, 5vw, 3.75rem);
+}
+
+@media (min-width: 640px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: 1.6fr 1fr 1fr 1.3fr;
+  }
+
+  .brand {
+    grid-column: auto;
+  }
+}
+
+.logo {
+  display: block;
+  width: 12.5rem;
+  line-height: 0;
+}
+
+.logo img {
+  width: 100%;
+  height: auto;
+}
+
+.about {
+  max-width: 24rem;
+  margin-top: 1rem;
+  font-size: var(--fs-small);
+  line-height: 1.65;
+}
+
+.heading {
+  margin-bottom: 1rem;
+  font-family: var(--font-body-stack);
+  font-size: var(--fs-label);
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-champagne);
+}
+
+.column ul {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.column a {
+  display: inline-block;
+  padding-block: 0.3rem;
+  font-size: var(--fs-small);
+  text-decoration: none;
+  color: inherit;
+}
+
+.column a:hover {
+  color: var(--color-ivory);
+  text-decoration: underline;
+}
+
+.contactLink {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 0.65rem;
+  overflow-wrap: anywhere;
+}
+
+.footer :focus-visible {
+  outline-color: var(--color-champagne);
+}
+
+.bottomBar {
+  border-top: 1px solid rgb(var(--ivory-rgb) / 0.16);
+}
+
+.cta {
+  margin-top: 1.5rem;
+}
+
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.5rem;
+  padding-block: 1rem;
+  font-size: 0.8125rem;
+  color: rgb(var(--ivory-rgb) / 0.7);
+}
+
+.bottom a {
+  color: inherit;
+}
+
+/* on narrow screens the floating buttons would sit on the copyright line, so leave room beneath it */
+@media (max-width: 559px) {
+  .bottom {
+    padding-bottom: calc(1rem + 3.75rem);
+  }
+}

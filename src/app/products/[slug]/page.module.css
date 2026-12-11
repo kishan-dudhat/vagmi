@@ -1,0 +1,7 @@
+.top {
+  padding-block: clamp(1.25rem, 3vw, 2rem) var(--section-y);
+}
+
+.detail {
+  margin-top: clamp(1.25rem, 3vw, 2rem);
+}

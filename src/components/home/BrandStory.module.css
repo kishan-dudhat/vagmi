@@ -1,0 +1,51 @@
+.inner {
+  display: grid;
+  gap: clamp(2rem, 5vw, 3rem);
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: clamp(3rem, 7vw, 6rem);
+  }
+}
+
+.media {
+  position: relative;
+  width: min(100%, 30rem);
+  margin-inline: auto;
+}
+
+/* gold frame offset behind the photograph */
+.media::before {
+  content: "";
+  position: absolute;
+  inset: 1.1rem -1.1rem -1.1rem 1.1rem;
+  border: 1px solid var(--color-champagne);
+}
+
+.photo {
+  position: relative;
+  aspect-ratio: 4 / 5;
+}
+
+.copy {
+  display: grid;
+  gap: 1.15rem;
+  justify-items: start;
+}
+
+.quote {
+  margin: 0;
+  font-family: var(--font-display-stack);
+  font-size: var(--fs-h2);
+  font-weight: 500;
+  line-height: 1.22;
+  text-wrap: balance;
+}
+
+.text {
+  max-width: 34rem;
+  color: var(--text-muted);
+}

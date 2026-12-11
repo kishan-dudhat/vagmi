@@ -1,0 +1,46 @@
+.bar {
+  background: var(--color-espresso-deep);
+  color: var(--color-champagne-light);
+  overflow: hidden;
+}
+
+.list {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.25rem;
+}
+
+.item {
+  position: relative;
+  padding-inline: 2rem;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* small diamond centred on the boundary between two messages */
+.item + .item::before {
+  content: "";
+  position: absolute;
+  left: -2.5px;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  background: var(--color-champagne);
+  transform: translateY(-50%) rotate(45deg);
+}
+
+/* All three messages need roughly 900px; below that a single message keeps the bar on one line. */
+@media (max-width: 959px) {
+  .item:not(:first-child) {
+    display: none;
+  }
+
+  .item {
+    padding-inline: 1rem;
+  }
+}

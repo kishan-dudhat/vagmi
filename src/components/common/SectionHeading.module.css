@@ -1,0 +1,19 @@
+.wrap {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  max-width: 42rem;
+  margin: 0 auto var(--heading-gap);
+  text-align: center;
+}
+
+.title {
+  /* sizes come from the global heading scale */
+  margin: 0;
+}
+
+.description {
+  max-width: 36rem;
+  font-size: var(--fs-lead);
+  color: var(--text-muted);
+}

@@ -1,0 +1,64 @@
+.banner {
+  overflow: hidden; /* the copy slides in from the side; it must never widen the page while it travels */
+  display: grid;
+  background: var(--color-espresso-deep);
+  color: var(--color-ivory);
+}
+
+@media (min-width: 960px) {
+  .banner {
+    grid-template-columns: 1fr 1fr;
+    min-height: 34rem;
+  }
+}
+
+.media {
+  height: 100%;
+  min-height: 22rem;
+  max-height: 34rem;
+}
+
+@media (min-width: 960px) {
+  .media {
+    max-height: none;
+  }
+}
+
+.copy {
+  display: grid;
+  gap: 1.15rem;
+  align-content: center;
+  justify-items: start;
+  padding: clamp(2.5rem, 6vw, 4.5rem) var(--gutter);
+}
+
+@media (min-width: 960px) {
+  .copy {
+    padding-inline: clamp(3rem, 6vw, 5.5rem);
+  }
+}
+
+/* two classes, so this wins over the global .eyebrow colour on a dark surface */
+.copy .eyebrow {
+  color: var(--color-champagne);
+}
+
+.title {
+  max-width: 32rem;
+  font-size: var(--fs-h1);
+  /* dark surface: the accent word is champagne, with a shimmer to ivory */
+  --em-from: var(--color-champagne);
+  --em-via: var(--color-ivory);
+}
+
+.text {
+  max-width: 30rem;
+  color: var(--color-taupe-light);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}

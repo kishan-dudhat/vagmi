@@ -1,0 +1,140 @@
+/* Four equal cards. On an ivory section the cards are cream, and the other way round. */
+.grid {
+  display: grid;
+  gap: 0.85rem;
+}
+
+@media (min-width: 640px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* phones: badge on the left, title and text beside it */
+.item {
+  --card-bg: var(--bg-alt);
+  --badge-size: 3.25rem;
+  position: relative;
+  height: 100%;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas:
+    "icon title"
+    "icon text";
+  align-content: start;
+  column-gap: 1.1rem;
+  row-gap: 0.3rem;
+  padding: 1.35rem 1.25rem;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  transition:
+    transform 0.4s var(--ease),
+    border-color 0.3s var(--ease),
+    box-shadow 0.4s var(--ease);
+}
+
+[data-tone="cream"] .item {
+  --card-bg: var(--bg);
+}
+
+/* a gold line draws across the top edge on hover */
+.item::before {
+  content: "";
+  position: absolute;
+  inset: -1px -1px auto;
+  height: 2px;
+  background: var(--color-champagne);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s var(--ease);
+}
+
+@media (hover: hover) {
+  .item:hover {
+    transform: translateY(-4px);
+    border-color: var(--color-champagne);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .item:hover::before {
+    transform: scaleX(1);
+  }
+
+  .item:hover .icon {
+    background: var(--color-gold-deep);
+    transform: scale(1.06);
+  }
+}
+
+.icon {
+  grid-area: icon;
+}
+
+/* the small numeral is decoration, and would crowd the title on narrow cards */
+.number {
+  display: none;
+  position: absolute;
+  top: 0.7rem;
+  right: 1rem;
+  font-family: var(--font-display-stack);
+  font-size: 0.9375rem;
+  font-style: italic;
+  color: var(--accent-text);
+}
+
+.title {
+  grid-area: title;
+  align-self: end;
+  font-size: var(--fs-h3);
+}
+
+.text {
+  grid-area: text;
+  color: var(--text-muted);
+  font-size: var(--fs-small);
+  line-height: 1.65;
+}
+
+/* from tablets up the card stands tall and centred: badge on top, then title, then text */
+@media (min-width: 640px) {
+  .item {
+    --badge-size: 3.75rem;
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "icon"
+      "title"
+      "text";
+    justify-items: center;
+    row-gap: 0.55rem;
+    padding: 2.25rem 1.5rem 1.85rem;
+    text-align: center;
+  }
+
+  .icon {
+    margin-bottom: 0.65rem;
+  }
+
+  .title {
+    align-self: start;
+  }
+
+  .number {
+    display: block;
+    top: 0.9rem;
+    right: 1.15rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item,
+  .item::before {
+    transition: none;
+  }
+}

@@ -1,0 +1,111 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+@media (min-width: 640px) {
+  .grid {
+    gap: 1.25rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.tile {
+  position: relative;
+  overflow: hidden;
+  color: var(--color-ivory);
+  isolation: isolate;
+}
+
+.media img {
+  transition: transform 0.9s var(--ease);
+}
+
+.tile:hover .media img {
+  transform: scale(1.05);
+}
+
+/* espresso fade so the caption always reads clearly over the photo */
+.tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgb(var(--espresso-deep-rgb) / 0) 25%, rgb(var(--espresso-deep-rgb) / 0.88) 100%);
+  pointer-events: none;
+}
+
+.caption {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 2;
+  display: grid;
+  gap: 0.4rem;
+  padding: clamp(0.9rem, 2.4vw, 1.75rem);
+}
+
+.name {
+  font-size: var(--fs-h3);
+  line-height: 1.15;
+}
+
+.link {
+  text-decoration: none;
+}
+
+/* the whole tile is the click target */
+.link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+}
+
+.summary {
+  display: none;
+  max-width: 17rem;
+  font-size: var(--fs-small);
+  line-height: 1.55;
+  color: rgb(var(--ivory-rgb) / 0.88);
+}
+
+@media (min-width: 640px) {
+  .summary {
+    display: block;
+  }
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.35rem;
+  font-size: var(--fs-label);
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-champagne-light);
+}
+
+.cta svg {
+  transition: transform 0.3s var(--ease);
+}
+
+.tile:hover .cta svg {
+  transform: translateX(4px);
+}
+
+.link:focus-visible {
+  outline: none;
+}
+
+.tile:has(.link:focus-visible) {
+  outline: 2px solid var(--color-champagne);
+  outline-offset: 3px;
+}

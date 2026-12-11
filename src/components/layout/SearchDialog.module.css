@@ -1,0 +1,252 @@
+.content {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 1.25rem clamp(1.25rem, 4vw, 2rem) clamp(1.25rem, 3vw, 1.75rem);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.title {
+  font-family: var(--font-display-stack);
+  font-size: var(--fs-h3);
+  line-height: 1.2;
+}
+
+.close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-right: -0.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text);
+  transition:
+    background-color 0.2s var(--ease),
+    color 0.2s var(--ease);
+}
+
+.close:hover {
+  background: var(--bg-alt);
+  color: var(--accent-text);
+}
+
+/* The field carries the focus ring, so the bare input never needs its own outline. */
+.field {
+  display: flex;
+  align-items: stretch;
+  min-width: 0;
+  background: var(--bg);
+  border: 1px solid var(--color-champagne);
+  transition:
+    border-color 0.2s var(--ease),
+    box-shadow 0.2s var(--ease);
+}
+
+.field:hover {
+  border-color: var(--color-gold-deep);
+}
+
+.field:focus-within {
+  border-color: var(--color-espresso);
+  box-shadow: 0 0 0 4px rgb(var(--champagne-rgb) / 0.3);
+}
+
+.fieldIcon {
+  align-self: center;
+  flex-shrink: 0;
+  margin-left: 1rem;
+  color: var(--accent-text);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  height: 3.5rem;
+  padding: 0 1rem;
+  border: 0;
+  background: transparent;
+  font-size: 1rem;
+  color: var(--text);
+  outline: none;
+}
+
+/* the surrounding field draws the focus ring; this has to out-rank the global :focus-visible outline */
+.input:focus,
+.input:focus-visible {
+  outline: none;
+}
+
+.input::placeholder {
+  color: var(--text-muted);
+}
+
+/* remove the browser's own clear (x) button, which would double up with the layout */
+.input::-webkit-search-cancel-button {
+  appearance: none;
+}
+
+.submit {
+  flex-shrink: 0;
+  padding: 0 clamp(1rem, 3vw, 1.75rem);
+  border: 0;
+  background: var(--color-espresso);
+  color: var(--color-ivory);
+  font-size: var(--fs-label);
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  transition: background-color 0.25s var(--ease);
+}
+
+.submit:hover {
+  background: var(--color-gold-deep);
+}
+
+.submit:focus-visible {
+  outline-offset: -4px;
+  outline-color: var(--color-champagne-light);
+}
+
+.body {
+  margin-top: 1.5rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.suggestions {
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .suggestions {
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+}
+
+.groupTitle {
+  margin-bottom: 0.85rem;
+  font-size: var(--fs-label);
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.5rem;
+  padding: 0.35rem 1.05rem;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  font-size: var(--fs-small);
+  text-decoration: none;
+  color: var(--text);
+  transition:
+    background-color 0.2s var(--ease),
+    border-color 0.2s var(--ease),
+    color 0.2s var(--ease);
+}
+
+.chip:hover,
+.chip:focus-visible {
+  background: var(--color-espresso);
+  border-color: var(--color-espresso);
+  color: var(--color-ivory);
+}
+
+.results {
+  display: grid;
+}
+
+.result {
+  display: grid;
+  grid-template-columns: 4rem 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 0.75rem;
+  margin-inline: -0.75rem;
+  border-bottom: 1px solid var(--border);
+  text-decoration: none;
+  transition: background-color 0.2s var(--ease);
+}
+
+.result:hover {
+  background: var(--bg-alt);
+}
+
+.thumb {
+  width: 4rem;
+}
+
+.resultText {
+  display: grid;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.resultName {
+  font-family: var(--font-display-stack);
+  font-size: 1.125rem;
+  line-height: 1.25;
+}
+
+.resultMeta {
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+}
+
+.resultArrow {
+  color: var(--accent-text);
+  opacity: 0;
+  transform: translateX(-6px);
+  transition:
+    opacity 0.25s var(--ease),
+    transform 0.25s var(--ease);
+}
+
+.result:hover .resultArrow,
+.result:focus-visible .resultArrow {
+  opacity: 1;
+  transform: none;
+}
+
+.viewAll {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+  font-size: var(--fs-label);
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+.empty {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+  color: var(--text-muted);
+}

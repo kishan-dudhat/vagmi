@@ -1,0 +1,183 @@
+.nav {
+  display: none;
+}
+
+@media (min-width: 1100px) {
+  .nav {
+    display: block;
+  }
+}
+
+.list {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.25rem, 2.2vw, 2.5rem);
+}
+
+.link {
+  position: relative;
+  display: inline-block;
+  padding-block: 0.6rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  color: var(--text);
+  transition: color 0.25s var(--ease);
+}
+
+/* a gold line draws out from the centre on hover and stays under the current page */
+.link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.2rem;
+  height: 1px;
+  background: var(--color-champagne);
+  transform: scaleX(0);
+  transition: transform 0.35s var(--ease);
+}
+
+.link:hover,
+.link[aria-current="page"] {
+  color: var(--accent-text);
+}
+
+.link:hover::after,
+.link[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+/* ---------- Collections panel ---------- */
+
+.hasMenu {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.75rem;
+  margin-left: 0.1rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+}
+
+.chevron svg {
+  transition: transform 0.25s var(--ease);
+}
+
+.hasMenu[data-open="true"] .chevron svg {
+  transform: rotate(180deg);
+}
+
+/* centred under the item, meeting the bottom edge of the header */
+.menu {
+  --reach: calc((var(--header-h) - 2.6rem) / 2);
+  position: absolute;
+  top: calc(100% + var(--reach));
+  left: 50%;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  width: min(44rem, calc(100vw - 2rem));
+  padding: 1.25rem 1.25rem 0.75rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--color-champagne);
+  box-shadow: var(--shadow-soft);
+  visibility: hidden;
+  opacity: 0;
+  transform: translate(-50%, 8px);
+  transition:
+    opacity 0.25s var(--ease),
+    transform 0.25s var(--ease),
+    visibility 0s linear 0.25s;
+}
+
+/* invisible bridge so the pointer can travel from the link down to the panel */
+.menu::before {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--reach) - 2px) 0 auto;
+  height: var(--reach);
+}
+
+.hasMenu[data-open="true"] .menu {
+  visibility: visible;
+  opacity: 1;
+  transform: translate(-50%, 0);
+  transition-delay: 0s;
+}
+
+.card {
+  display: grid;
+  gap: 0.6rem;
+  text-decoration: none;
+  text-align: center;
+}
+
+.cardPhoto {
+  display: block;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--bg-alt);
+}
+
+.cardPhoto img {
+  transition: transform 0.6s var(--ease);
+}
+
+.card:hover .cardPhoto img,
+.card:focus-visible .cardPhoto img {
+  transform: scale(1.06);
+}
+
+.cardName {
+  font-family: var(--font-display-stack);
+  font-size: 1.0625rem;
+  transition: color 0.2s var(--ease);
+}
+
+.card:hover .cardName {
+  color: var(--accent-text);
+}
+
+.menuFooter {
+  grid-column: 1 / -1;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+
+.menuAll {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-block: 0.25rem;
+  font-size: var(--fs-label);
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--accent-text);
+}
+
+.menuAll svg {
+  transition: transform 0.3s var(--ease);
+}
+
+.menuAll:hover svg {
+  transform: translateX(4px);
+}

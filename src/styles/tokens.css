@@ -1,0 +1,68 @@
+/*
+ * Design tokens. One palette, one type scale, one spacing rhythm for the whole site.
+ * Warm ivory, champagne gold and deep espresso: nothing else should appear in a stylesheet.
+ */
+:root {
+  /* ---------- palette ---------- */
+  --color-ivory: #f7f0e1; /* page background */
+  --color-cream: #efe5d0; /* alternate sections, panels, form cards */
+  --color-sand: #e0d1b3; /* hairlines and borders */
+  --color-champagne: #c4a265; /* gold accents, rules, hover states */
+  --color-champagne-light: #e8d6ac; /* gold on dark surfaces */
+  --color-gold-deep: #6e5323; /* gold used as text on ivory or cream: 5.7:1 */
+  --color-espresso: #2e231d; /* text and dark buttons */
+  --color-espresso-deep: #1c1410; /* dark sections and footer */
+  --color-taupe: #65564a; /* muted text on ivory or cream: 5.6:1 */
+  --color-taupe-light: #d3c6b4; /* muted text on espresso: 10:1 */
+
+  /* the same colours as r g b triplets, for transparent versions: rgb(var(--ivory-rgb) / 0.8) */
+  --ivory-rgb: 247 240 225;
+  --champagne-rgb: 196 162 101;
+  --espresso-rgb: 46 35 29;
+  --espresso-deep-rgb: 28 20 16;
+
+  /* ---------- semantic ---------- */
+  --bg: var(--color-ivory);
+  --bg-alt: var(--color-cream);
+  --bg-dark: var(--color-espresso-deep);
+  --text: var(--color-espresso);
+  --text-muted: var(--color-taupe);
+  --border: var(--color-sand);
+  --accent: var(--color-champagne);
+  --accent-text: var(--color-gold-deep);
+
+  /* ---------- typography ---------- */
+  --font-display-stack: var(--font-display), "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-body-stack: var(--font-body), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* headings (serif) */
+  --fs-display: clamp(2.5rem, 1.6rem + 3.6vw, 4.25rem); /* home hero only */
+  --fs-h1: clamp(2.125rem, 1.5rem + 2.6vw, 3.25rem); /* page titles */
+  --fs-h2: clamp(1.75rem, 1.35rem + 1.6vw, 2.5rem); /* section titles */
+  --fs-h3: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem); /* card and column titles */
+  /* body (sans-serif) */
+  --fs-lead: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+  --fs-label: 0.75rem; /* uppercase labels */
+  --tracking-label: 0.16em;
+
+  /* ---------- layout and spacing ---------- */
+  --container: 1280px;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --section-y: clamp(3rem, 5.5vw, 4.75rem);
+  --heading-gap: clamp(1.75rem, 3.2vw, 2.75rem); /* between a section heading and its content */
+  --header-h: 4rem;
+  --fab-edge: clamp(0.875rem, 3vw, 1.5rem); /* distance of the floating buttons from the screen edge */
+
+  /* ---------- shape and motion ---------- */
+  --radius: 0;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --shadow-soft: 0 24px 48px -28px rgb(var(--espresso-rgb) / 0.5);
+}
+
+@media (min-width: 1100px) {
+  :root {
+    --header-h: 5rem;
+  }
+}

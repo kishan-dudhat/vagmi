@@ -1,0 +1,32 @@
+/*
+ * Set --badge-size (diameter) and --card-bg (the surface behind the badge, for its gold halo) on any ancestor.
+ */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--badge-size, 3.5rem);
+  height: var(--badge-size, 3.5rem);
+  border-radius: 50%;
+  background: var(--color-espresso);
+  color: var(--color-champagne-light);
+  box-shadow:
+    0 0 0 3px var(--card-bg, var(--bg)),
+    0 0 0 4px var(--color-champagne);
+  transition:
+    background-color 0.3s var(--ease),
+    transform 0.4s var(--ease);
+}
+
+/* when a link holding the badge is hovered, the badge warms and lifts a little */
+@media (hover: hover) {
+  a:hover > .badge {
+    background: var(--color-gold-deep);
+    transform: scale(1.06);
+  }
+}
+
+a:focus-visible > .badge {
+  background: var(--color-gold-deep);
+}

@@ -1,0 +1,140 @@
+/*
+ * Two fixed corner buttons: WhatsApp on the left, Back to top on the right.
+ * They sit in opposite corners, so they can never touch each other; native dialogs (the menu and
+ * search) open in the browser's top layer and always cover them.
+ */
+.fab {
+  position: fixed;
+  bottom: max(var(--fab-edge), env(safe-area-inset-bottom));
+  z-index: 15;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-espresso);
+  color: var(--color-ivory);
+  box-shadow:
+    0 0 0 1px rgb(var(--champagne-rgb) / 0.55),
+    0 12px 24px -10px rgb(var(--espresso-deep-rgb) / 0.55);
+  text-decoration: none;
+  transition:
+    background-color 0.25s var(--ease),
+    color 0.25s var(--ease),
+    transform 0.3s var(--ease),
+    box-shadow 0.3s var(--ease),
+    opacity 0.3s var(--ease),
+    visibility 0s;
+}
+
+.fab:hover {
+  background: var(--color-gold-deep);
+}
+
+.fab:focus-visible {
+  outline: 2px solid var(--color-champagne);
+  outline-offset: 3px;
+}
+
+/* ---------- WhatsApp: medium, bottom-left ---------- */
+.whatsapp {
+  left: max(var(--fab-edge), env(safe-area-inset-left));
+  width: 3.5rem;
+  height: 3.5rem;
+}
+
+/* a champagne ring that swells and fades, then rests: a gentle nudge, not a flash */
+.whatsapp::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--color-champagne);
+  opacity: 0;
+  pointer-events: none;
+}
+
+@keyframes fab-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  70%,
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .whatsapp::before {
+    animation: fab-pulse 2.8s var(--ease) infinite;
+  }
+
+  /* calm while someone is aiming at it */
+  .whatsapp:hover::before,
+  .whatsapp:focus-visible::before {
+    animation-play-state: paused;
+  }
+
+  .whatsapp:hover {
+    transform: scale(1.06);
+  }
+}
+
+/* ---------- Back to top: small, bottom-right, only once the page has moved ---------- */
+.top {
+  right: max(var(--fab-edge), env(safe-area-inset-right));
+  width: 2.75rem;
+  height: 2.75rem;
+  background: var(--bg);
+  color: var(--color-espresso);
+  box-shadow:
+    0 0 0 1px var(--color-champagne),
+    0 10px 20px -10px rgb(var(--espresso-deep-rgb) / 0.45);
+  cursor: pointer;
+}
+
+.top:hover {
+  background: var(--color-espresso);
+  color: var(--color-champagne-light);
+}
+
+.top[data-visible="false"] {
+  opacity: 0;
+  visibility: hidden; /* also takes it out of the tab order and away from screen readers */
+  transform: translateY(0.75rem);
+  transition:
+    opacity 0.3s var(--ease),
+    transform 0.3s var(--ease),
+    visibility 0s linear 0.3s;
+}
+
+.top[data-visible="true"] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .top:hover svg {
+    transform: translateY(-2px);
+  }
+
+  .top svg {
+    transition: transform 0.25s var(--ease);
+  }
+}
+
+@media (max-width: 639px) {
+  .whatsapp {
+    width: 3.25rem;
+    height: 3.25rem;
+  }
+}
+
+@media print {
+  .fab {
+    display: none;
+  }
+}

@@ -1,0 +1,20 @@
+.header {
+  padding-block: 1rem clamp(2rem, 4.5vw, 3.25rem);
+  background: var(--bg-alt);
+  border-bottom: 1px solid var(--border);
+  text-align: center;
+}
+
+.text {
+  display: grid;
+  justify-items: center;
+  gap: 0.85rem;
+  max-width: 44rem;
+  margin: clamp(1.25rem, 3vw, 2rem) auto 0;
+}
+
+.description {
+  max-width: 38rem;
+  font-size: var(--fs-lead);
+  color: var(--text-muted);
+}

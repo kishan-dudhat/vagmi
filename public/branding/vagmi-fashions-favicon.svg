@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Vagmi Fashions</title>
+  <rect width="64" height="64" rx="14" fill="#023b23"/>
+  <g fill="none" stroke="#cc9f5d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M32 9c7 8 7 20 0 29-7-9-7-21 0-29z" fill="#cc9f5d"/>
+    <path d="M18 21c8 1 14 8 14 17-8 0-14-7-14-17z"/>
+    <path d="M46 21c-8 1-14 8-14 17 8 0 14-7 14-17z"/>
+    <path d="M9 40c8 4 16 6 23 6s15-2 23-6"/>
+  </g>
+  <path d="M32 50c3 3 3 6 0 9-3-3-3-6 0-9z" fill="#cc9f5d"/>
+</svg>

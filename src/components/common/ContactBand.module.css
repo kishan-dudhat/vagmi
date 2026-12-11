@@ -1,0 +1,57 @@
+.band {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-espresso);
+  color: var(--color-ivory);
+  padding-block: clamp(2.75rem, 5.5vw, 4.25rem);
+}
+
+/* hairline gold rule along the top edge */
+.band::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-champagne), transparent);
+}
+
+.inner {
+  display: grid;
+  justify-items: center;
+  gap: 1.75rem;
+  text-align: center;
+}
+
+.copy {
+  display: grid;
+  justify-items: center;
+  gap: 0.85rem;
+}
+
+.title {
+  max-width: 36rem;
+  font-size: var(--fs-h2);
+}
+
+.text {
+  max-width: 34rem;
+  color: var(--color-taupe-light);
+  font-size: var(--fs-lead);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+@media (max-width: 479px) {
+  .actions {
+    width: 100%;
+  }
+
+  .actions > * {
+    flex: 1 1 100%;
+  }
+}
