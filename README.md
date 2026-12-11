@@ -1,7 +1,7 @@
 # Vagmi Fashions website
 
 Frontend for [vagmifashions.in](https://vagmifashions.in): a static Next.js site (App Router, `output: "export"`)
-hosted on Netlify. Phase 1 is frontend only: there is no backend, checkout, payment, account or order system.
+hosted on Vercel or Netlify. Phase 1 is frontend only: there is no backend, checkout, payment, account or order system.
 Nothing is stored in the browser (no localStorage, sessionStorage or cookies set by the site). Every enquiry
 continues on WhatsApp.
 
@@ -17,7 +17,12 @@ continues on WhatsApp.
 | `npm run lint` | ESLint. |
 | `npm run images` | Optimise photos from `images-src/` into AVIF + WebP in `public/images/`. |
 
-Netlify reads `netlify.toml`, which runs `npm run build`, publishes `out/` and sets the security and cache headers.
+Both hosts publish the same static `out/` folder:
+
+- **Vercel** reads `vercel.json`: it runs `npm run build`, publishes `out/`, redirects to trailing-slash URLs and sets the security and cache headers. Leave the project's Framework Preset on "Other" or "Next.js"; `vercel.json` sets the output folder either way. (Without it, Vercel's "Other" preset publishes `public/` only, so images load but every page is a 404.)
+- **Netlify** reads `netlify.toml`, which does the same.
+
+If you change the headers in one file, change the other to match.
 
 ## Where the content lives
 
